@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CarBuy helps you explore, compare, and save car listings.">
+  <title>CarBuy | Find your next car</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#"><span class="brand-mark">C</span> carbuy<span class="brand-dot">.</span></a>
+    <nav><a href="#inventory">Explore cars</a><br><a href="#add-listing">Sell a car</a><br><a href="#saved">Saved cars</a></nav>
+    <a class="header-cta" href="#add-listing">Add a listing <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> THE SMARTER WAY TO SHOP</p>
+        <h1>Your next car.<br><span>On your terms.</span></h1>
+        <p class="hero-description">Explore vehicles, compare the details that matter, and keep your favorites in one place.</p>
+        <a class="primary-button" href="#inventory">Explore the marketplace <span>→</span></a>
+        <div class="hero-note"><span class="status-dot"></span> A simpler way to find the right fit</div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a car">
+        <div class="art-circle"></div><div class="art-label">FIND YOUR<br>NEXT DRIVE</div>
+        <svg class="car-illustration" viewBox="0 0 700 300" role="img" aria-label="Stylized car illustration">
+          <path d="M95 190 L130 130 Q143 108 175 101 L260 82 Q286 76 311 91 L390 139 L535 150 Q567 153 582 179 L605 215 L600 244 L80 244 L76 214Z" fill="#dce8e4"/>
+          <path d="M160 130 L270 105 Q289 101 305 112 L361 147 L143 147Z" fill="#7eaaa0"/>
+          <path d="M319 112 L374 148 L510 158 L492 153 L397 145Z" fill="#7eaaa0"/>
+          <path d="M87 205 Q220 188 344 199 Q480 210 598 201 L606 231 L75 231Z" fill="#b6ccc5"/>
+          <path d="M91 211 L601 211" stroke="#58776f" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="190" cy="235" r="38" fill="#263b38"/><circle cx="190" cy="235" r="18" fill="#dce8e4"/>
+          <circle cx="500" cy="235" r="38" fill="#263b38"/><circle cx="500" cy="235" r="18" fill="#dce8e4"/>
+          <path d="M105 184 L143 179 M548 181 L582 185" stroke="#f5bd72" stroke-width="9" stroke-linecap="round"/>
+        </svg>
+        <div class="art-caption">GOOD CARS. CLEAR CHOICES.</div>
+      </div>
+    </section>
+
+    <section class="stats-strip">
+      <div><strong>01</strong><span>Search your way</span></div>
+      <div><strong>02</strong><span>Compare the details</span></div>
+      <div><strong>03</strong><span>Save what you love</span></div>
+      <div class="api-status"><span class="status-dot"></span> Live vehicle data via NHTSA</div>
+    </section>
+
+    <section class="section inventory-section" id="inventory">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE MARKETPLACE</p><h2>Find a car that <span>fits.</span></h2></div>
+        <p class="section-intro">Browse community listings or search by make, model, and condition.</p>
+      </div>
+      <div class="toolbar">
+        <label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Search make, model, or condition..."><button id="search-button" type="button">Search</button></label>
+        <select id="sort-select" aria-label="Sort listings"><option value="newest">Newest first</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select>
+      </div>
+      <div id="inventory-message" class="message" role="status"></div>
+      <div id="car-grid" class="car-grid"><div class="empty-state">Loading listings...</div></div>
+    </section>
+
+    <section class="add-section" id="add-listing">
+      <div class="add-copy"><p class="eyebrow">SELL WITH CONFIDENCE</p><h2>Have a car to<br><span>share?</span></h2><p>Add a vehicle to the marketplace. Your listing will be saved in the database and appear for everyone browsing CarBuy.</p>
+        <div class="add-points"><span>✓ Easy listing form</span><span>✓ Stored securely in MongoDB</span><span>✓ Edit your details before submitting</span></div>
+      </div>
+      <form id="car-form" class="listing-form">
+        <div class="form-top"><span>NEW LISTING</span><span class="form-step">01 / 01</span></div>
+        <h3>Vehicle details</h3>
+        <p class="form-subtitle">Fields marked with * are required.</p>
+        <div class="form-grid">
+          <label>Make *<select id="make" name="make" required><option value="">Loading makes...</option></select></label>
+          <label>Model *<input id="model" name="model" list="model-options" placeholder="e.g. Camry" required maxlength="60"><datalist id="model-options"></datalist></label>
+          <label>Year *<input name="year" type="number" min="1980" max="2100" placeholder="2022" required></label>
+          <label>Price (USD) *<input name="price" type="number" min="0" step="1" placeholder="24000" required></label>
+          <label>Mileage *<input name="mileage" type="number" min="0" step="1" placeholder="32000" required></label>
+          <label>Condition<select name="condition"><option>Used</option><option>New</option><option>Certified Pre-Owned</option></select></label>
+          <label class="full-width">Description<textarea name="description" rows="3" maxlength="600" placeholder="Share useful details about this vehicle..."></textarea></label>
+        </div>
+        <button class="primary-button submit-button" type="submit">Publish listing <span>→</span></button>
+        <p id="form-message" class="form-message" role="status"></p>
+      </form>
+    </section>
+
+    <section class="section saved-section" id="saved">
+      <div class="section-heading"><div><p class="eyebrow">YOUR SHORTLIST</p><h2>Cars worth <span>keeping.</span></h2></div><p class="section-intro">Tap the bookmark on any listing to save it here for later.</p></div>
+      <div id="saved-grid" class="car-grid"><div class="empty-state">Loading saved cars...</div></div>
+    </section>
+
+    <section class="api-section">
+      <div class="api-icon">↗</div><div><p class="eyebrow">POWERED BY PUBLIC DATA</p><h3>Know what you're looking at.</h3><p>CarBuy uses the National Highway Traffic Safety Administration's vPIC API to retrieve vehicle makes and model information.</p></div>
+      <a href="https://vpic.nhtsa.dot.gov/api/" target="_blank" rel="noopener noreferrer">Explore the API ↗</a>
+    </section>
+  </main>
+  <footer><a class="brand" href="#"><span class="brand-mark">C</span> carbuy<span class="brand-dot">.</span></a><span>Built for clearer car buying decisions.</span><span>CMSC335 · Fall 2026</span></footer>
+</body>
+</html>
